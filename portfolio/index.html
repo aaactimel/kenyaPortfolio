@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моё Портфолио</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* Базовые настройки страницы */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            background-color: #ffffff; /* Белый фон */
+            font-family: 'Unbounded', sans-serif;
+        }
+
+        /* Главный контейнер */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- АНИМАЦИЯ ПОЯВЛЕНИЯ --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px); /* Элемент изначально смещен вниз */
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, transform;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0); /* Возвращается на свое место */
+        }
+        /* -------------------------- */
+
+        /* Титульная картинка */
+        .header-image {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 2 / 1;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Тонкая разделительная полоса */
+        .separator {
+            width: 100%;
+            height: 1px;
+            background-color: #d3d3d3;
+            margin: 30px 0 50px 0;
+        }
+
+        /* --- СТИЛИ ДЛЯ ПРОЕКТОВ --- */
+        .project-block {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .project-title {
+            color: #fca311;
+            font-weight: 900;
+            font-size: 2.5rem;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+        }
+
+        .project-link {
+            color: #3f3d56;
+            font-weight: 300;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+            transition: opacity 0.2s ease-in-out;
+        }
+
+        .project-link:hover {
+            opacity: 0.7;
+            text-decoration: underline;
+        }
+
+        /* Виджет ютуба */
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            background-color: #ff0000;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- СТИЛИ ДЛЯ ПОДВАЛА --- */
+        .footer-blocks {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 20px;
+            margin-bottom: 50px;
+        }
+
+        .footer-image {
+            width: 100%;
+            max-width: 800px;
+            aspect-ratio: 2 / 1;
+            object-fit: contain;
+            transition: transform 0.2s ease;
+        }
+
+        .footer-image:hover {
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body> 
+    <!-- Да, я навайбкодил этот сайт. Вопросы? --> 
+
+    <div class="container">
+        
+        <img src="kenya.png" alt="Монтажер" class="header-image fade-in">
+
+        <div class="separator fade-in"></div>
+        <!-- Проект 1 --> 
+        <div class="project-block fade-in">
+            <h2 class="project-title">Начало для канала mudanya (превью)</h2>
+            <a href="https://www.youtube.com/@mudanya77" target="_blank" class="project-link">mudanya</a>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/fa_cbO8ibXA" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+        <!-- Проект 2 --> 
+        <div class="project-block fade-in">
+            <h2 class="project-title">Проект 2</h2>
+            <a href="https://youtube.com/..." target="_blank" class="project-link">канал автора</a>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="separator fade-in"></div> 
+
+        <div class="footer-blocks">
+            <a href="https://t.me/aaactimel" target="_blank" class="fade-in">
+                <img src="klikenya.png" alt="Контакт" class="footer-image">
+            </a>
+
+            <a href="https://t.me/+KDQVe6raJ1s4MTM0" target="_blank" class="fade-in">
+                <img src="klik2enya.png" alt="Все работы" class="footer-image">
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Настройки наблюдателя
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 // Элемент начнет появляться, когда 15% его площади окажется на экране
+            };
+
+            // Создаем самого наблюдателя
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Если элемент появился на экране, добавляем класс visible
+                        entry.target.classList.add('visible');
+                        // Отключаем наблюдение за этим элементом, чтобы он не исчезал при скролле вверх
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Находим все элементы с классом fade-in и передаем их наблюдателю
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
