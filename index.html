@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <!-- На телефоне ширина страницы совпадает с шириной экрана. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kenya Portfolio</title>
+  <title>kenya portfolio</title>
   <!-- Пока загружается Unbounded, браузер может показать системный шрифт. -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&amp;display=swap">
@@ -15,8 +15,8 @@
 </head>
 <body>
   <header class="fade">
-    <h1>Kenya <span>Portfolio</span></h1>
-    <!-- Из эллипсов в main.js складывается декоративная объёмная фигура. -->
+    <h1>kenya <span>portfolio</span></h1>
+
   </header>
   <main>
     <!-- Линия между названием раздела и счётчиком рисуется в CSS. -->
@@ -35,17 +35,18 @@
       </article>
     </template>
 
-    <h2 class="fade">моё любимое <3<span class="count"></span></h2>
+    <h2 class="fade">на заказ<span class="count"></span></h2>
     <div id="orders" class="gallery"></div>
   </main>
-  <!-- Вставьте свои адреса вместо двух символов # в href. -->
+  <!-- Основные разделы. Вложенные страницы открываются из родительских. -->
   <footer class="fade">
-    <a href="#">
-      <!-- Контур бумажного самолётика задан координатами внутри квадрата 24×24. -->
-      <img src="telegram-svgrepo-com.svg" alt="Telegram" width="24" height="24">
-      Мой Telegram-канал
-    </a>
-    <a href="#">Связаться со мной <span aria-hidden="true">↗</span></a>
+    <p class="cases">Мои кейсы: KenneR | КОТОВАРНЯ</p>
+    <nav aria-label="разделы сайта">
+      <a href="index.html" aria-current="page">portfolio</a>
+      <a href="about.html">’bout me</a>
+      <a href="services.html">services</a>
+      <a href="talk.html" class="talk">let’s talk</a>
+    </nav>
   </footer>
 </body>
 </html>

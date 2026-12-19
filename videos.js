@@ -15,7 +15,8 @@ const videos = [
     id: "cH31KY5Bo28",
     title: "The Stanley Parable на 100%",
     description: "Самое популярное и длинное видео на канале",
-    selfcreated: "True",
+    selfcreated: "KenneR_",
+    channel: "https://www.youtube.com/@kenner__/videos",
     category: "favorites"
   },
 ];

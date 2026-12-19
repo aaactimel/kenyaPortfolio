@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- На телефоне ширина страницы совпадает с шириной экрана. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kenya — services</title>
+  <!-- Пока загружается Unbounded, браузер может показать системный шрифт. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="section services">
+  <!-- Название на картинке продублировано в alt для экранных дикторов. -->
+  <header class="fade">
+    <h1><img src="images/services.png" alt="kenya) services"></h1>
+    
+  </header>
+  <main>
+    <section class="step fade">
+      <h3>01 / монтаж</h3>
+      <p>из длинной записи собираю цельный выпуск для youtube. выбираю дубли, убираю повторы и расставляю акценты.</p>
+    </section>
+    <section class="step fade">
+      <h3>02 / короткие видео</h3>
+      <p>нахожу в выпуске самостоятельные истории, перевожу кадр в вертикальный формат и добавляю субтитры.</p>
+    </section>
+    <section class="step fade">
+      <h3>03 / оформление</h3>
+      <p>подбираю музыку, работаю со звуком и цветом, добавляю титры и анимацию.</p>
+    </section>
+  </main>
+  <!-- Основные разделы. Вложенные страницы открываются из родительских. -->
+  <footer class="fade">
+    
+    <nav aria-label="разделы сайта">
+      <a href="index.html">portfolio</a>
+      <a href="about.html">’bout me</a>
+      <a href="services.html" aria-current="page">services</a>
+      <a href="talk.html" class="talk">let’s talk</a>
+    </nav>
+  </footer>
+</body>
+</html>

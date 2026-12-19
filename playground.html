@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- На телефоне ширина страницы совпадает с шириной экрана. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kenya — playground</title>
+  <!-- Пока загружается Unbounded, браузер может показать системный шрифт. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="section playground">
+  <!-- Название на картинке продублировано в alt для экранных дикторов. -->
+  <header class="fade">
+    <h1><img src="images/playground.png" alt="kenya) playground"></h1>
+    <a class="back" href="about.html">← ’bout me</a>
+  </header>
+  <main>
+    <!-- Скопируйте figure вместе с подписью для каждого нового черновика. -->
+    <p class="lead fade">моя творческая мусорка. сюда складываю пробы, побочные проекты и всё, что жалко удалять.</p>
+    <div class="drafts fade">
+      <figure>
+        <img src="moon.svg" alt="луна над горами">
+        <figcaption>01 / проба цвета — ночь</figcaption>
+      </figure>
+      <figure>
+        <img src="dawn.svg" alt="рассвет над дюнами">
+        <figcaption>02 / тот же сюжет на рассвете</figcaption>
+      </figure>
+    </div>
+  </main>
+  <!-- Основные разделы. Вложенные страницы открываются из родительских. -->
+  <footer class="fade">
+    
+    <nav aria-label="разделы сайта">
+      <a href="index.html">portfolio</a>
+      <a href="about.html">’bout me</a>
+      <a href="services.html">services</a>
+      <a href="talk.html" class="talk">let’s talk</a>
+    </nav>
+  </footer>
+</body>
+</html>
