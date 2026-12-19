@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- На телефоне ширина страницы совпадает с шириной экрана. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>kenya — let’s talk</title>
+  <!-- Пока загружается Unbounded, браузер может показать системный шрифт. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="section talk">
+  <!-- Название на картинке продублировано в alt для экранных дикторов. -->
+  <header class="fade">
+    <h1><img src="images/lets talk.png" alt="kenya) let’s talk"></h1>
+    
+  </header>
+  <main>
+    <p class="lead fade">что будем делать?</p>
+      <p style="font-size: 120%">Напишите мне в личку - обсудим цели, приведём идеи в порядок и 
+      просмотрим футажи.</p>
+      <p style="font-size: 120%">Если настаиваете, то и созвониться можно.</p>
+    <!-- Замените # на адрес канала и ссылку для личных сообщений. -->
+    <div class="contacts fade">
+<a href="#">
+      <!-- Контур бумажного самолётика задан координатами внутри квадрата 24×24. -->
+      <img src="telegram-svgrepo-com.svg" alt="Telegram" width="24" height="24">
+      мой telegram-канал
+    </a>
+<a href="#">связаться со мной <span aria-hidden="true">↗</span></a>
+    </div>
+      <p style="margin-bottom:20px; color: #ff6f52">Пожалуйста, давайте целиться в срок от недели для
+      длинного формата и от нескольких часов для коротких видео.</p>
+      
+    <a class="route fade" href="pricing.html"><strong>how much?</strong><span>от чего зависит стоимость</span></a>
+  </main>
+  <!-- Основные разделы. Вложенные страницы открываются из родительских. -->
+  <footer class="fade">
+    
+    <nav aria-label="разделы сайта">
+      <a href="index.html">portfolio</a>
+      <a href="about.html">’bout me</a>
+      <a href="services.html">services</a>
+      <a href="talk.html" aria-current="page" class="talk">let’s talk</a>
+    </nav>
+  </footer>
+</body>
+</html>
