@@ -1,89 +1,66 @@
-/* ==========================================
-   1. ГЛОБАЛЬНЫЕ НАСТРОЙКИ
-   ========================================== */
+/* 1. глобальные настройки */
 
 :root {
-    /* Основные цвета сайта */
-    --accent: #ffb1a0;
-    --underaccent: #f3684a;
-    --line: #303037;
-    --background: #0c0c10;
-    --text: #f7f6fb;
-    --secondary-text: #aaa8b6;
-
-    /* Цвета градиента */
-    --gradient-start: #cdb4db;
-    --gradient-end: #a2d2ff;
-
-    /* Общие настройки плавности анимаций */
+    --info: #4B7DBE;
+    --error: #E05B5B;
+    --underaccent: #6B4F3B;
+    --border: #E0DAD6;
+    --accent: #D97757;
+    --success: #3AA76D;
+    --surface: #F3F1EF;
+    --warning: #E6A23C;
+    --secondary: #989898;
+    --text-muted: #B5A89C;
+    --text-primary: #FFFDFB;
+    --background: #2B2118;
+    --text-secondary: #7A6A5B;
+    color-scheme: dark;
     --ease: cubic-bezier(0.4, 0, 0.2, 1);
     --duration: .3s;
-
-    /* Сообщаем браузеру, что сайт использует тёмную тему */
-    color-scheme: dark;
+    --gradient-start: #D97757;
+    --gradient-end: #E6A23C;
 }
 
-/* Padding и border теперь входят в заданную ширину элемента */
 * {
     box-sizing: border-box;
 }
 
 body {
-    /* Выбираем меньшее из двух значений */
     width: min(88%, 1152px);
-
-    /* Центрируем страницу по горизонтали */
     margin: auto;
-
     background: var(--background);
-    color: var(--text);
-
-    /* Жирность, размер, межстрочный интервал и семейство шрифта */
+    color: var(--text-primary);
     font: 400 14px/1.5 "Unbounded", Arial, sans-serif;
 }
 
-/* Убираем стандартные браузерные отступы */
 h1, h2, h3, p {
     margin: 0;
 }
 
+/* 2. шапка сайта */
 
-/* ==========================================
-   2. ШАПКА САЙТА
-   ========================================== */
-
-/* Общие свойства элементов с Flexbox */
 header, h2, footer {
     display: flex;
     align-items: center;
 }
 
 header {
-    /* Располагаем элементы по противоположным краям */
     justify-content: space-between;
-
-    /* 3% от ширины окна сверху и снизу */
     padding: 3vw 0;
 }
 
 h1 {
-    /* Минимальный размер, адаптивный размер, максимальный размер */
     font-size: clamp(32px, 6vw, 79px);
-
     font-weight: 800;
     line-height: 1.1;
-
-    /* Немного сближаем буквы */
     letter-spacing: -.065em;
 }
 
-/* Выделенная часть заголовка */
 h1 span {
     color: var(--accent);
     font-weight: 400;
 }
 
-/* Декоративный SVG в шапке */
 #orbit {
     width: 21%;
     fill: none;
@@ -98,57 +75,36 @@ h2 {
     font-weight: 400;
 }
 
-/* Декоративная линия между заголовком и счётчиком */
 h2::after {
     content: "";
     height: 1px;
-    background: var(--line);
-
-    /* Занимаем всё оставшееся свободное пространство */
+    background: var(--secondary);
     flex: 1;
 }
 
 .count {
-    /* Перемещаем счётчик после декоративной линии */
     order: 1;
-
     color: var(--accent);
     font-size: 13px;
 }
 
-
-/* ==========================================
-   3. ГАЛЕРЕЯ ВИДЕО
-   ========================================== */
+/* 3. галерея видео */
 
 .gallery {
     display: grid;
-
-    /* Создаём две колонки одинаковой ширины */
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    /* Расстояние между строками и колонками */
     gap: 40px 28px;
-
-    /* Разрешаем перенос слишком длинных слов */
     overflow-wrap: anywhere;
-    
     margin-bottom: 5%;
 }
 
 .screen {
-    /* Сохраняем соотношение сторон YouTube-видео */
     aspect-ratio: 16 / 9;
-
     border-radius: 18px;
-
-    /* Обрезаем всё, что выходит за границы контейнера */
     overflow: hidden;
-
     background: #1c1c22;
 }
 
-/* Применяем эти стили только внутри видеоконтейнера */
 .screen button,
 .screen iframe,
 .screen img {
@@ -159,94 +115,57 @@ h2::after {
 }
 
 .screen button {
-    /* Точка отсчёта для абсолютного позиционирования .play */
     position: relative;
-
     padding: 0;
     background: transparent;
     cursor: pointer;
 }
 
 .screen img {
-    /* Заполняем контейнер без искажения пропорций */
     object-fit: cover;
-
-    /* Плавное увеличение обложки */
     transition: transform .6s ease;
 }
 
-
-/* ==========================================
-   4. КНОПКА ВОСПРОИЗВЕДЕНИЯ
-   ========================================== */
+/* 4. кнопка воспроизведения */
 
 .play {
-    /* Позиционируем элемент относительно кнопки */
     position: absolute;
-
-    /* Прижимаем ко всем четырём сторонам */
     inset: 0;
-
-    /* Центрируем элемент */
     margin: auto;
-
     width: clamp(50px, 5vw, 68px);
-
-    /* Одинаковая ширина и высота */
     aspect-ratio: 1;
-
-    /* Превращаем квадрат в круг */
     border-radius: 50%;
-
     border: 1px solid #ffffff70;
     background: #10101875;
-
-    /* Размываем изображение за кнопкой */
     backdrop-filter: blur(12px);
-
-    /* Центрируем треугольник внутри круга */
     display: grid;
     place-items: center;
-
     transition: background-color var(--duration) var(--ease);
 }
 
-/* Рисуем треугольник воспроизведения средствами CSS */
 .play::before {
     content: "";
-
     width: 28%;
     height: 32%;
-
-    /* Оптическая компенсация формы треугольника */
     margin-left: 6%;
-
     background: white;
-
-    /* Обрезаем прямоугольник по трём точкам */
     clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-/* Увеличиваем обложку на 4.5% при наведении */
 .screen button:hover img {
     transform: scale(1.045);
 }
 
-/* Меняем цвет кнопки воспроизведения */
 .screen button:hover .play {
     background-color: var(--underaccent);
 }
 
-/* Обводка при навигации с клавиатуры */
 .screen button:focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: -5px;
 }
 
-
-/* ==========================================
-   5. НАЗВАНИЕ И ОПИСАНИЕ ВИДЕО
-   ========================================== */
+/* 5. название и описание видео */
 
 h3 {
     margin-top: 16px;
@@ -255,68 +174,42 @@ h3 {
 }
 
 p {
-    margin-top: 4px;
-    color: var(--secondary-text);
-    font-size: 13px;
+    margin-top: 0;
+    color: var(--secondary);
 }
 
-
-/* ==========================================
-   6. ПОДПИСЬ «СОЗДАНО ДЛЯ»
-   ========================================== */
+/* 6. подпись «создано для» */
 
 .selfcreated {
     margin-top: 10px;
     text-align: center;
-
     font-size: 18px;
     font-weight: 900;
     letter-spacing: .07em;
-
-    /* Начальный наклон текста */
     rotate: -2deg;
-
-    /* Создаём градиент */
     background-image: linear-gradient(
             180deg,
             var(--gradient-start),
             var(--gradient-end)
     );
-
-    /* Показываем градиент только внутри букв */
     background-clip: text;
-
-    /* Делаем обычный цвет букв прозрачным */
     color: transparent;
-
-    /* Анимируем только изменяющиеся свойства */
     transition:
             rotate var(--duration) var(--ease),
             letter-spacing var(--duration) var(--ease);
 }
 
-/* При наведении выравниваем текст и раздвигаем буквы */
 .selfcreated:hover {
     rotate: -1deg;
     letter-spacing: .1em;
 }
 
-
-/* ==========================================
-   7. ССЫЛКА ВНУТРИ ПОДПИСИ
-   ========================================== */
+/* 7. ссылка внутри подписи */
 
 .customa {
-    /* Оставляем ссылку внутри строки текста */
     display: inline-block;
-
-    /* Наследуем настройки шрифта родителя */
     font: inherit;
-
-    /* Убираем стандартное подчёркивание ссылки */
     text-decoration: none;
-
-    /* Создаём градиент из четырёх цветов */
     background-image: linear-gradient(
             180deg,
             var(--gradient-start) 0%,
@@ -324,94 +217,65 @@ p {
             #ffb1a0 66.67%,
             #f3684a 100%
     );
-
-    /* Делаем градиент в три раза выше текста */
     background-size: 100% 300%;
-
-    /* Изначально показываем верхнюю треть градиента */
     background-position: center top;
-
-    /* Ограничиваем градиент формой букв */
     background-clip: text;
     color: transparent;
-
-    /* Плавное перемещение градиента и самой ссылки */
     transition:
             background-position var(--duration) var(--ease),
             transform var(--duration) var(--ease);
 }
 
 .customa:hover {
-    /* Показываем нижнюю треть градиента */
     background-position: center bottom;
-
-    /* Немного приподнимаем ссылку */
     transform: translateY(-1px);
 }
 
-
-/* ==========================================
-   8. КОНТАКТЫ И FOOTER
-   ========================================== */
+/* 8. контакты и footer */
 
 footer {
     margin-top: 60px;
     padding: 40px 0 60px;
-
-    border-top: 1px solid var(--line);
-
+    border-top: 1px solid var(--secondary);
     justify-content: center;
     gap: 16px;
 }
 
-/* Стилизуем исключительно ссылки внутри footer */
 .contacts a {
     display: flex;
     align-items: center;
     justify-content: center;
-
-    /* Расстояние между иконкой и текстом */
     gap: 12px;
-
     padding: 16px 24px;
-
     color: inherit;
     border: 1px solid #474651;
     border-radius: 40px;
     text-decoration: none;
-
     transition:
             transform var(--duration) var(--ease),
             border-color var(--duration) var(--ease);
 }
 
-/* Первая ссылка в footer */
 .contacts a:first-of-type {
     background: var(--accent);
     color: #121019;
     border-color: transparent;
 }
 
-/* Приподнимаем кнопку при наведении */
 .contacts a:hover {
     transform: translateY(-3px);
     border-color: white;
 }
 
-/* Иконки, загруженные через <img> */
 .contacts a img {
     width: 24px;
     height: 24px;
-
-    /* Сохраняем пропорции иконки */
     object-fit: contain;
 }
 
-/* Иконки, вставленные непосредственно через <svg> */
 .contacts a svg {
     width: 24px;
     height: 24px;
-
     fill: none;
     stroke: currentColor;
     stroke-width: 1.6;
@@ -421,45 +285,27 @@ footer {
     font: 22px/1 Arial;
 }
 
-
-/* ==========================================
-   9. АНИМАЦИЯ ПОЯВЛЕНИЯ
-   ========================================== */
+/* 9. анимация появления */
 
 .fade {
-    /*
-       appear — название анимации.
-       .75s — продолжительность.
-       cubic-bezier — кривая плавности.
-       backwards — сохраняет начальное состояние
-       элемента во время задержки запуска.
-    */
     animation: appear .75s cubic-bezier(.2, .7, .25, 1) backwards;
 }
 
 @keyframes appear {
-
-    /* Начальное состояние */
     from {
         opacity: 0;
         transform: translateY(18px);
     }
 
-    /* Конечное состояние */
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
+/* 10. адаптация для телефонов */
 
-/* ==========================================
-   10. АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
-   ========================================== */
-
-/* Эти правила действуют при ширине окна до 720px */
 @media (max-width: 720px) {
-
     header {
         padding: 42px 0;
     }
@@ -468,7 +314,6 @@ footer {
         font-size: 9vw;
     }
 
-    /* Переносим вторую часть заголовка на новую строку */
     h1 span {
         display: block;
     }
@@ -477,7 +322,6 @@ footer {
         width: 32%;
     }
 
-    /* Вместо двух колонок оставляем одну */
     .gallery {
         grid-template-columns: minmax(0, 1fr);
         gap: 30px;
@@ -496,7 +340,6 @@ footer {
         font-size: 15px;
     }
 
-    /* Располагаем кнопки друг под другом */
     footer {
         flex-direction: column;
         align-items: stretch;
@@ -504,14 +347,9 @@ footer {
     }
 }
 
+/* 11. уменьшение движения */
 
-/* ==========================================
-   11. УМЕНЬШЕНИЕ ДВИЖЕНИЯ
-   ========================================== */
-
-/* Учитываем системные настройки пользователя */
 @media (prefers-reduced-motion: reduce) {
-
     *, *::before, *::after {
         animation: none !important;
         transition: none !important;
@@ -519,7 +357,7 @@ footer {
         rotate: none !important;
     }
 }
-/* Стили страницы обо мне ограничены классом about, чтобы не менять галерею видео. */
+/* Страница обо мне */
 .about main { padding-bottom: 60px; }
 .about .intro, .about .frames {
     display: grid;
@@ -533,11 +371,10 @@ footer {
     display: block;
     width: 100%;
     aspect-ratio: 1;
-    /* Обрезаем края фотографии без растяжения. */
     object-fit: cover;
     border-radius: 18px;
 }
-/* Для нижнего ряда выделяем две одинаковые колонки. */
+
 .about .frames {
     margin-top: 36px;
     grid-template-columns: 1fr 1fr;
@@ -546,21 +383,19 @@ footer {
 }
 .about .frames img { aspect-ratio: 16 / 9; }
 
-/* На узком экране сначала показываем иллюстрацию, затем текст. */
 @media (max-width: 720px) {
     .about .intro, .about .frames { grid-template-columns: 1fr; }
     .about p { font-size: 13px; }
 }
 
-/* Надпись занимает отдельную строку над кнопками. */
 footer { flex-wrap: wrap; }
 footer .cases {
     width: 100%;
     text-align: center;
     font-size: 13px;
-    color: var(--secondary-text);
+    color: var(--secondary);
 }
-/* Общий ритм внутренних страниц. На коротких страницах футер остаётся внизу. */
+/* Внутренние страницы */
 .section {
     max-width: 960px;
     min-height: 100svh;
@@ -570,7 +405,7 @@ footer .cases {
 .section main { flex: 1; padding-bottom: 0; }
 .section header { padding: 24px 0; }
 .section h1 { width: min(60%, 480px); }
-/* У PNG широкие прозрачные поля сверху и снизу. Скрываем только их. */
+
 .section h1 img {
     display: block;
     width: 100%;
@@ -580,13 +415,13 @@ footer .cases {
 }
 .section .back, footer nav a {
     text-decoration: none;
-    color: var(--secondary-text);
+    color: var(--secondary);
     padding: 14px 0;
     transition: color .25s;
 }
-.section .back:hover, footer nav a:hover, footer [aria-current] { color: var(--text); }
+.section .back:hover, footer nav a:hover, footer [aria-current] { color: var(--text-primary); }
 
-/* Общая навигация и отдельная группа контактов на странице let’s talk. */
+/* Навигация и контакты */
 footer nav, .contacts {
     display: flex;
     align-items: center;
@@ -606,14 +441,14 @@ footer nav .talk {
 footer nav .talk:hover { background: #ffdbd2; }
 .contacts { justify-content: flex-start; margin: 32px 0 48px; gap: 14px; }
 
-/* Тонкие разделители объединяют текстовые блоки и ссылки на подразделы. */
+/* Блоки услуг и этапов */
 .route, .step {
     display: grid;
     grid-template-columns: 35% 1fr auto;
     align-items: center;
     gap: 18px;
     padding: 26px 0;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--secondary);
     color: inherit;
     text-decoration: none;
 }
@@ -623,7 +458,7 @@ footer nav .talk:hover { background: #ffdbd2; }
     font-weight: 600;
 }
 .route span, .step p, figcaption {
-    color: var(--secondary-text);
+    color: var(--secondary);
     line-height: 1.8;
     font-size: 13px;
     margin: 0;
@@ -642,7 +477,7 @@ footer nav .talk:hover { background: #ffdbd2; }
 .drafts figure { margin: 0; }
 .drafts img { width: 100%; border-radius: 16px; margin-bottom: 12px; }
 
-/* Появление по порядку без дополнительного скрипта. */
+/* Задержки анимаций */
 .section main > :first-child { animation-delay: .09s; }
 .section main > :nth-child(2) { animation-delay: .18s; }
 .section main > :nth-child(3) { animation-delay: .27s; }
@@ -650,7 +485,7 @@ footer nav .talk:hover { background: #ffdbd2; }
 .section main > :nth-child(5) { animation-delay: .45s; }
 .section footer { animation-delay: .54s; }
 
-/* Под заголовком оставляем место для обратной ссылки на телефонах. */
+/* Адаптация внутренних страниц */
 @media (max-width: 720px) {
     .section header { flex-direction: column; align-items: flex-start; }
     .section h1 { width: 100%; }
@@ -663,8 +498,13 @@ footer nav .talk:hover { background: #ffdbd2; }
     footer nav .talk { width: 100%; text-align: center; }
 }
 
-/* Растягиваем выбранный блок от первой до последней линии сетки. */
 .about .intro > .full-width {
     grid-column: 1 / -1;
     margin-bottom: 32px;
+}
+
+/* адаптация страницы контактов */
+@media (max-width: 720px) {
+    .contacts .intro { grid-column: 1 / -1; }
+    .contacts .intro > .full-width { grid-column: 1 / -1; }
 }
